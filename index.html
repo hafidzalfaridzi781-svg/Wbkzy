@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEB BUG KAIZYE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #128C7E, #25D366);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+        }
+        
+        .header {
+            background-color: #128C7E;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 25px;
+        }
+        
+        .login-form, .spam-form {
+            display: none;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus {
+            border-color: #128C7E;
+            outline: none;
+        }
+        
+        .btn {
+            background-color: #128C7E;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #0d6e63;
+        }
+        
+        .btn-danger {
+            background-color: #e74c3c;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+        
+        .status.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .status.warning {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .message-log {
+            margin-top: 20px;
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        
+        .message-log div {
+            margin-bottom: 5px;
+            padding: 5px;
+            border-radius: 4px;
+        }
+        
+        .message-log .sent {
+            background-color: #e1ffc7;
+        }
+        
+        .message-log .error {
+            background-color: #ffd1d1;
+        }
+        
+        .info-box {
+            background-color: #e8f4fd;
+            border-left: 4px solid #128C7E;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .warning-box {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+            color: #666;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>WhatsApp Spammer Simulator</h1>
+            <p>Hanya untuk tujuan edukasi dan simulasi</p>
+        </div>
+        
+        <div class="content">
+            <div class="warning-box">
+                <strong>PERINGATAN:</strong> Ini hanya simulasi untuk tujuan edukasi. Aplikasi ini tidak akan benar-benar mengirim pesan ke WhatsApp.
+            </div>
+            
+            <div id="loginForm" class="login-form active">
+                <div class="info-box">
+                    Untuk mengakses fitur spammer, gunakan:<br>
+                    Username: <strong>KAIZYEGCR</strong><br>
+                    Password: <strong>KAIZYE</strong>
+                </div>
+                
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Masukkan username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Masukkan password">
+                </div>
+                
+                <button id="loginBtn" class="btn">Login</button>
+                
+                <div id="loginStatus" class="status"></div>
+            </div>
+            
+            <div id="spamForm" class="spam-form">
+                <div class="info-box">
+                    <strong>Perangkat Tertaut Diperlukan:</strong> Untuk mengirim pesan spam, pastikan perangkat Anda telah terhubung dengan WhatsApp Web.
+                </div>
+                
+                <div class="form-group">
+                    <label for="phoneNumber">Nomor Telepon Target</label>
+                    <input type="text" id="phoneNumber" placeholder="Contoh: +628123456789">
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Pesan Spam</label>
+                    <input type="text" id="message" placeholder="Masukkan pesan spam">
+                </div>
+                
+                <div class="form-group">
+                    <label for="messageCount">Jumlah Pesan</label>
+                    <input type="number" id="messageCount" value="10" min="1" max="1000">
+                </div>
+                
+                <div class="form-group">
+                    <label for="delay">Delay Antar Pesan (ms)</label>
+                    <input type="number" id="delay" value="100" min="10" max="5000">
+                </div>
+                
+                <button id="startSpamBtn" class="btn btn-danger">Mulai Spam</button>
+                <button id="stopSpamBtn" class="btn" style="margin-top: 10px; display: none;">Hentikan Spam</button>
+                
+                <div id="spamStatus" class="status"></div>
+                
+                <div class="message-log" id="messageLog">
+                    <div>Log pesan akan muncul di sini...</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            &copy; 2023 WhatsApp Spammer Simulator - Hanya untuk tujuan edukasi
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elemen DOM
+            const loginForm = document.getElementById('loginForm');
+            const spamForm = document.getElementById('spamForm');
+            const loginBtn = document.getElementById('loginBtn');
+            const startSpamBtn = document.getElementById('startSpamBtn');
+            const stopSpamBtn = document.getElementById('stopSpamBtn');
+            const loginStatus = document.getElementById('loginStatus');
+            const spamStatus = document.getElementById('spamStatus');
+            const messageLog = document.getElementById('messageLog');
+            
+            // Kredensial login
+            const USERNAME = 'KAIZYEGCR';
+            const PASSWORD = 'KAIZYE';
+            
+            // Variabel kontrol spam
+            let isSpamming = false;
+            let spamInterval;
+            
+            // Event listener untuk login
+            loginBtn.addEventListener('click', function() {
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                
+                if (username === USERNAME && password === PASSWORD) {
+                    loginStatus.textContent = 'Login berhasil! Mengalihkan...';
+                    loginStatus.className = 'status success';
+                    loginStatus.style.display = 'block';
+                    
+                    setTimeout(() => {
+                        loginForm.classList.remove('active');
+                        spamForm.classList.add('active');
+                    }, 1500);
+                } else {
+                    loginStatus.textContent = 'Username atau password salah!';
+                    loginStatus.className = 'status error';
+                    loginStatus.style.display = 'block';
+                }
+            });
+            
+            // Event listener untuk memulai spam
+            startSpamBtn.addEventListener('click', function() {
+                const phoneNumber = document.getElementById('phoneNumber').value;
+                const message = document.getElementById('message').value;
+                const messageCount = parseInt(document.getElementById('messageCount').value);
+                const delay = parseInt(document.getElementById('delay').value);
+                
+                if (!phoneNumber || !message) {
+                    spamStatus.textContent = 'Nomor telepon dan pesan harus diisi!';
+                    spamStatus.className = 'status error';
+                    spamStatus.style.display = 'block';
+                    return;
+                }
+                
+                if (messageCount <= 0 || delay <= 0) {
+                    spamStatus.textContent = 'Jumlah pesan dan delay harus lebih dari 0!';
+                    spamStatus.className = 'status error';
+                    spamStatus.style.display = 'block';
+                    return;
+                }
+                
+                // Simulasi perangkat tertaut
+                spamStatus.textContent = 'Memeriksa perangkat tertaut...';
+                spamStatus.className = 'status warning';
+                spamStatus.style.display = 'block';
+                
+                setTimeout(() => {
+                    spamStatus.textContent = 'Perangkat tertaut ditemukan. Memulai spam...';
+                    
+                    // Kosongkan log pesan
+                    messageLog.innerHTML = '';
+                    
+                    // Mulai spam
+                    isSpamming = true;
+                    startSpamBtn.style.display = 'none';
+                    stopSpamBtn.style.display = 'block';
+                    
+                    let sentCount = 0;
+                    
+                    spamInterval = setInterval(() => {
+                        if (sentCount >= messageCount) {
+                            stopSpam();
+                            spamStatus.textContent = `Spam selesai! ${sentCount} pesan telah dikirim.`;
+                            spamStatus.className = 'status success';
+                            return;
+                        }
+                        
+                        sentCount++;
+                        
+                        // Simulasi pengiriman pesan
+                        const logEntry = document.createElement('div');
+                        logEntry.className = 'sent';
+                        logEntry.textContent = `[${new Date().toLocaleTimeString()}] Pesan #${sentCount} dikirim ke ${phoneNumber}: ${message}`;
+                        messageLog.prepend(logEntry);
+                        
+                        // Simulasi bug/lag WhatsApp
+                        if (sentCount % 5 === 0) {
+                            const lagEntry = document.createElement('div');
+                            lagEntry.className = 'error';
+                            lagEntry.textContent = `[${new Date().toLocaleTimeString()}] WhatsApp mengalami lag (${sentCount * 100}ms delay)`;
+                            messageLog.prepend(lagEntry);
+                        }
+                        
+                        // Simulasi crash WhatsApp setelah 50 pesan
+                        if (sentCount === 50) {
+                            const crashEntry = document.createElement('div');
+                            crashEntry.className = 'error';
+                            crashEntry.textContent = `[${new Date().toLocaleTimeString()}] WhatsApp mengalami crash! Aplikasi akan keluar...`;
+                            messageLog.prepend(crashEntry);
+                        }
+                        
+                        // Scroll ke atas log
+                        messageLog.scrollTop = 0;
+                        
+                    }, delay);
+                    
+                }, 2000);
+            });
+            
+            // Event listener untuk menghentikan spam
+            stopSpamBtn.addEventListener('click', stopSpam);
+            
+            // Fungsi untuk menghentikan spam
+            function stopSpam() {
+                isSpamming = false;
+                clearInterval(spamInterval);
+                startSpamBtn.style.display = 'block';
+                stopSpamBtn.style.display = 'none';
+                
+                spamStatus.textContent = 'Spam dihentikan!';
+                spamStatus.className = 'status warning';
+            }
+            
+            // Validasi input angka
+            document.getElementById('messageCount').addEventListener('input', function() {
+                if (this.value < 1) this.value = 1;
+                if (this.value > 1000) this.value = 1000;
+            });
+            
+            document.getElementById('delay').addEventListener('input', function() {
+                if (this.value < 10) this.value = 10;
+                if (this.value > 5000) this.value = 5000;
+            });
+        });
+    </script>
+</body>
+</html>
